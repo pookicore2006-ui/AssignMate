@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="container">
+  <div class="card">
+    <h2>📝 {{ subject.name }} Assignments</h2>
+    <p>Manage or view your tasks below </p>
+    <hr>
+
+    {% if assignments %}
+      <ul class="assignment-list">
+        {% for assignment in assignments %}
+          <li>
+            <strong>{{ assignment.title }}</strong><br>
+            Due: {{ assignment.due_date.strftime('%Y-%m-%d') }}
+            {% if session['role'] == 'student' %}
+              <form action="#" method="post">
+                <textarea placeholder="Write your assignment here..." required></textarea>
+                <button class="btn">Submit</button>
+              </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No assignments yet 💫 {% if session['role'] == 'teacher' %}<a href="{{ url_for('create_assignment') }}">Create one!</a>{% endif %}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

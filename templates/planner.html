@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>🗓 Assignment Planner</h2>
+    {% for a in assignments %}
+        {% set done = a.id in submitted_ids %}
+        <p style="text-align:left;">
+            <input type="checkbox" {% if done %}checked{% endif %} disabled>
+            <b>{{ a.title }}</b> — due {{ a.due_date.strftime('%d %b %Y') }}
+            {% if done %}
+                <span style="color:green;">✔ Done</span>
+            {% else %}
+                <span style="color:#d63384;">Pending</span>
+            {% endif %}
+        </p>
+    {% else %}
+        <p>No assignments yet!</p>
+    {% endfor %}
+</div>
+{% endblock %}

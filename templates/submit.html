@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Submit Assignment</h2>
+    <h3>{{ assignment.title }}</h3>
+    <p>Due: {{ assignment.due_date.strftime('%d %b %Y') }}</p>
+    <form method="POST">
+        <textarea name="content" rows="6" placeholder="Write or paste your answer here..." required></textarea>
+        <br><br>
+        <button class="btn" type="submit">Submit</button>
+    </form>
+</div>
+{% endblock %}
+

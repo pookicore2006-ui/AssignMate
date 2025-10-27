@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Submissions</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8c8dc, #f6a6c1);
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            text-align: left;
+        }
+        h1 {
+            color: #d63384;
+        }
+        a.btn {
+            background: #ff80ab;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+        a.btn:hover {
+            box-shadow: 0 0 10px #ffb6c1;
+        }
+        footer {
+            margin-top: 30px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Submissions Received</h1>
+    {% for s, username, title in submissions %}
+    <div class="card">
+        <h3>{{ title }}</h3>
+        <p><strong>Student:</strong> {{ username }}</p>
+        <p><strong>Submitted:</strong> {{ s.submitted_at.strftime("%Y-%m-%d %H:%M") }}</p>
+        <p><strong>Status:</strong> {% if s.is_late %}❌ Late{% else %}✅ On Time{% endif %}</p>
+        <hr>
+        <p><strong>Answer:</strong></p>
+        <p style="white-space: pre-wrap;">{{ s.content }}</p>
+    </div>
+    {% else %}
+    <p>No submissions yet.</p>
+    {% endfor %}
+    <a href="{{ url_for('dashboard') }}" class="btn">⬅ Back to Dashboard</a>
+    <footer>✨ AssignMate — An Academic Portal</footer>
+</body>
+</html>

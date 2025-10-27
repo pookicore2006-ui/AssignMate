@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Create Your Subject</h2>
+    <form method="POST" action="{{ url_for('create_subject') }}">
+        <label>Subject Name</label>
+        <input type="text" name="name" required>
+        <br><br>
+        <button class="btn" type="submit">Create</button>
+    </form>
+</div>
+{% endblock %}

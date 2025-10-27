@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>My Subject: {{ subject.name }}</h2>
+  <p><b>Join Code:</b> {{ subject.join_code }}</p>
+  <a href="{{ url_for('create_assignment') }}" class="btn">+ New Assignment</a>
+</div>
+
+<div class="card">
+  <h3>Assignments</h3>
+  {% for a in assignments %}
+    <p><b>{{ a.title }}</b> — due {{ a.due_date.strftime('%d %b %Y') }}</p>
+  {% else %}
+    <p>No assignments yet.</p>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Submissions</h3>
+  {% for s in submissions %}
+  <div style="text-align:left;background:#fff0f5;border-radius:15px;padding:1rem;margin-bottom:1rem;">
+    <b>{{ s.student.username }}</b> — <i>{{ s.assignment.title }}</i><br>
+    <pre style="white-space:pre-wrap;">{{ s.content }}</pre>
+  </div>
+  {% else %}
+  <p>No submissions yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

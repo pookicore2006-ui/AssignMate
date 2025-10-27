@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="container mt-4">
+  <h3>{{ subject.name }} Assignments </h3>
+
+  <a href="{{ url_for('create_assignment', subject_id=subject.id) }}" class="btn pink-btn mb-3">➕ New Assignment</a>
+
+  {% if assignments %}
+  <ul class="list-group">
+    {% for a in assignments %}
+    <li class="list-group-item">
+      <strong>{{ a.title }}</strong><br>
+      Due: {{ a.due_date.strftime('%d %b %Y') }}<br>
+      {{ a.description }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No assignments yet!</p>
+  {% endif %}
+</div>
+{% endblock %}

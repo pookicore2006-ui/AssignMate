@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1> Welcome, {{ current_user.username }}</h1>
+
+<form action="/join" method="POST" style="max-width:400px;margin:auto;">
+  <input type="text" name="code" placeholder="Enter subject code" required>
+  <button type="submit" class="btn">Join Subject</button>
+</form>
+
+<div class="card">
+  <h3>🗓 Planner</h3>
+  <p>Check your upcoming assignments and deadlines.</p>
+  <a href="{{ url_for('planner') }}" class="btn">View Planner</a>
+</div>
+
+<h2> Assignments</h2>
+{% for a in assignments %}
+<div class="card">
+  <h3>{{ a.title }}</h3>
+  <p>{{ a.description }}</p>
+  <p><strong>Due:</strong> {{ a.due_date.strftime("%Y-%m-%d") }}</p>
+  {% if a.id in submitted_ids %}
+    <a href="{{ url_for('view_submission', assignment_id=a.id) }}" class="btn">✅ Submitted (View)</a>
+  {% else %}
+    <a href="{{ url_for('submit', assignment_id=a.id) }}" class="btn">Submit</a>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

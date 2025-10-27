@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Submission</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f9c5d1, #f8a1c4);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(255, 182, 193, 0.7);
+            margin: 50px auto;
+            padding: 20px;
+            width: 70%;
+        }
+        a.btn {
+            background: #ff80ab;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a.btn:hover {
+            box-shadow: 0 0 10px #ffb6c1;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>📄 {{ assignment.title }}</h2>
+        <p><strong>Submitted on:</strong> {{ submission.submitted_at.strftime("%Y-%m-%d %H:%M") }}</p>
+        <p><strong>Status:</strong> {% if submission.is_late %}❌ Late{% else %}✅ On Time{% endif %}</p>
+        <hr>
+        <h3>Your Answer:</h3>
+        <p style="white-space: pre-wrap;">{{ submission.content }}</p>
+        <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+    </div>
+</body>
+</html>

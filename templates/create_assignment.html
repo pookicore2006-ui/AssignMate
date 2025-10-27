@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Create Assignment</h2>
+    <form method="POST">
+        <label>Title</label>
+        <input type="text" name="title" required>
+        <label>Description</label>
+        <textarea name="description" rows="4" required></textarea>
+        <label>Due Date</label>
+        <input type="date" name="due_date" required>
+        <br><br>
+        <button class="btn" type="submit">Create</button>
+    </form>
+</div>
+{% endblock %}
