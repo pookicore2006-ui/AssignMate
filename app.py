@@ -340,7 +340,7 @@ def planner():
     return render_template('planner.html', assignments=assignments, submitted_ids=submitted_ids)
 
 
-# -------------------- APP START --------------------
+# --------------------START --------------------
 if __name__ == '__main__':
     # ensure DB is created using the app context (avoids "working outside application context")
     with app.app_context():
